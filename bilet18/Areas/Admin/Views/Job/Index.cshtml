@@ -1,0 +1,44 @@
+﻿@using bilet18.ViewModels.JobViewModels
+@model List<JobGetVM>
+
+<div class="container">
+	<div class="row">
+
+
+		<div><a asp-action="Create" class="btn btn-success">Create</a></div>
+
+		<table class="table table-striped">
+			<thead>
+				<tr>
+					<th scope="col">Id</th>
+					<th scope="col">Name</th>
+					<th scope="col">Actions</th>
+
+
+
+
+
+				</tr>
+			</thead>
+			<tbody>
+				@foreach (var job in Model)
+				{
+					<tr>
+						<th scope="row">@job.Id</th>
+						<td>@job.Name</td>
+						<td>
+							<a asp-action="Update" asp-route-id="@job.Id" class="btn btn-warning">Update</a>
+							<a asp-action="Delete" asp-route-id="@job.Id" class="btn btn-danger">Delete</a>
+						</td>
+
+
+
+					</tr>
+				}
+
+
+			</tbody>
+		</table>
+
+	</div>
+</div>

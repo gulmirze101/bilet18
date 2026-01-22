@@ -1,0 +1,44 @@
+﻿@using bilet18.ViewModels.EmployeeViewModels
+@model List<EmployeeGetVM>
+
+<div class="container">
+    <div class="row">
+        
+
+    <div><a asp-action="Create" asp-controller="Employee" class="btn btn-success">Create</a></div>
+ 
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th scope="col">Id</th>
+                <th scope="col">Image</th>
+                <th scope="col">Name</th>
+                <th scope="col">Description</th>
+                
+                <th scope="col">JobId</th>
+
+            </tr>
+        </thead>
+        <tbody>
+                @foreach(var employee in Model)
+                {
+                    <tr>
+                        <th scope="row">@employee.Id</th>
+                        <td><img src = "~/images/@employee.ImagePath" /></td>
+                        <td>@employee.Name</td>
+                        <td>@employee.Description</td>
+                        <td><select asp-items = "@ViewBag.jobs"></select></td>
+                        <td><a asp-action="Update" asp-route-id = "@employee.Id" class="btn btn-success">Update</a></td>
+                        <td><a asp-action="Delete" asp-route-id="@employee.Id" class="btn btn-success">Delete</a></td>
+                        
+
+
+                    </tr>
+                }
+            
+           
+        </tbody>
+    </table>
+
+    </div>
+</div>

@@ -1,0 +1,31 @@
+﻿@using bilet18.ViewModels.EmployeeViewModels
+@model EmployeeCreateVM
+<div class="container">
+    <div class="row">
+        <form method="post" enctype="multipart/form-data">
+
+            <div asp-validation-summary="All"></div>
+            <div class="form-group" >
+                <label asp-for="Name"></label>
+                <input asp-for ="Name"class="form-control" placeholder="Enter Name">
+               <span asp-validation-for="Name"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Description"></label>
+                <input asp-for ="Description" class="form-control" placeholder="Enter Description">
+                    <span asp-validation-for="Description"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Image"></label>
+                <input asp-for="Image" type="file" class="form-control" >
+                <span asp-validation-for="Image"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="JobId"></label>
+                <input asp-for="JobId"  class="form-control">
+                <span asp-validation-for="JobId"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+</div>
+</div>
